@@ -1,5 +1,6 @@
 const canaleElem = document.getElementById("canale")
 const volumeElem = document.getElementById("volume")
+const errElem = document.getElementById("ultimoTasto")
 
 const minChannell = 1
 const maxChannell = 99
@@ -17,6 +18,10 @@ const tvMap = {
 
 }
 
+for(let i=1; i<= 9; i++){
+    tvMap[String(i)] = () => canaleCorrente = i
+}
+
 function limit(valore,min,max){
     if(valore<min) return min
     if(valore>max) return max
@@ -24,17 +29,22 @@ function limit(valore,min,max){
 }
 
 // funzione gestore tasti
-function gestoreTasti(map, dopo){
+function gestoreTasti(map, dopo, seMancante){
     return (e) => {
         if(map[e.key] !== undefined) {
             map[e.key]()
             dopo()
+        }else{
+            seMancante(e)
         }
     }
 }
 
-
-document.addEventListener("keydown", gestoreTasti(tvMap, () => {
+function showResult(){
     canaleElem.textContent = canaleCorrente
     volumeElem.textContent = volumeAttuale
+}
+
+document.addEventListener("keydown", gestoreTasti(tvMap, showResult, (event) =>{
+    errElem.textContent = "Tasto non assegnato: " + event.key
 }))
